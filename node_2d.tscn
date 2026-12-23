@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ccq4kffl2fr70"]
+
+[ext_resource type="PackedScene" uid="uid://cni4nvhqq53yx" path="res://hollowknnight.tscn" id="1_0e48y"]
+[ext_resource type="Script" uid="uid://dg6ww7t7hqw5e" path="res://hollowknnight.gd" id="2_epypp"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_47ks3"]
+normal = Vector2(-0.032241292, -0.9994801)
+distance = 24.34121
+
+[node name="Node2D" type="Node2D" unique_id=1780321414]
+
+[node name="CharacterBody2D" parent="." unique_id=1342977439 instance=ExtResource("1_0e48y")]
+position = Vector2(130, 50)
+script = ExtResource("2_epypp")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2080163640]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=843429742]
+position = Vector2(665, 523)
+shape = SubResource("WorldBoundaryShape2D_47ks3")

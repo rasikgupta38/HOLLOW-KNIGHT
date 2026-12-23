@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cv3o0eba2caw3"]
+
+[ext_resource type="PackedScene" uid="uid://b3vtjc50tsv8u" path="res://hollowknight3d.tscn" id="1_uyhia"]
+[ext_resource type="Script" uid="uid://c58mwdrseopx0" path="res://hollowknight_3d.gd" id="2_nnbpp"]
+[ext_resource type="Script" uid="uid://dmv8ecxtimb6x" path="res://attack.gd" id="3_nnbpp"]
+[ext_resource type="Script" uid="uid://c04km2g3wuvjm" path="res://node_2d.gd" id="4_ksa12"]
+[ext_resource type="Script" uid="uid://dx2p3hdgfp7x6" path="res://canvas_layer.gd" id="5_5aski"]
+[ext_resource type="Script" uid="uid://b7uho1bji6ibw" path="res://island_generator.gd" id="6_7v3jb"]
+[ext_resource type="Script" uid="uid://b7505q0ws6g65" path="res://camera_2d.gd" id="7_cuoxv"]
+[ext_resource type="PackedScene" path="res://Island.tscn" id="8_7v3jb"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5aski"]
+
+[node name="game" type="Node2D" unique_id=107178540]
+
+[node name="Player" parent="." unique_id=604142929 instance=ExtResource("1_uyhia")]
+position = Vector2(380, 228)
+scale = Vector2(2, 2)
+script = ExtResource("2_nnbpp")
+
+[node name="attack" type="Node2D" parent="Player" unique_id=1507874948]
+script = ExtResource("3_nnbpp")
+
+[node name="sprint" type="Node2D" parent="Player" unique_id=1421689641]
+script = ExtResource("4_ksa12")
+
+[node name="nightsky" type="CanvasLayer" parent="." unique_id=498656912]
+script = ExtResource("5_5aski")
+
+[node name="Island generator" type="Node2D" parent="." unique_id=393559366]
+script = ExtResource("6_7v3jb")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=140620649]
+script = ExtResource("7_cuoxv")
+
+[node name="Island" parent="." unique_id=1387616126 instance=ExtResource("8_7v3jb")]
+position = Vector2(-503, 203)
+physics_material_override = SubResource("PhysicsMaterial_5aski")
